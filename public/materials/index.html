@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松枝与流金 · Starlit Pines</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eae7e3;background:#0b101b;font-family:"Microsoft YaHei",sans-serif}main,header{max-width:1040px;margin:auto;padding:0 6vw}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1c}
+header strong{font:22px Georgia,serif;color:#f2dfbd}a{color:#d8c79e;text-underline-offset:4px}header a{font-size:13px}h1{font:normal clamp(32px,5vw,56px) Georgia,"Songti SC",SimSun,serif;margin:42px 0 8px}p{line-height:1.75;color:#b5b9c9;font-size:14px;margin:0 0 18px}
+.sample{overflow:hidden;border:1px solid #ffffff22;border-radius:12px;background:radial-gradient(ellipse at 48% 50%,#182337,#0b101b 75%)}canvas{width:100%;display:block;height:auto}nav{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #ffffff16;padding:10px}button{border:1px solid transparent;background:transparent;color:#b8c0cb;padding:8px 14px;border-radius:20px;font:inherit;font-size:13px;cursor:pointer}button[aria-pressed=true]{background:#293039;color:#ffe7b9;border-color:#675c49}button:focus-visible,a:focus-visible{outline:2px solid #f5d5a4}
+.assets{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:24px;margin:28px 0 54px}.assets img{width:100%;height:112px;object-fit:contain;display:block;background:#101525;border-radius:5px}.assets img.streak{mix-blend-mode:screen}.assets h2{font-size:16px;margin:14px 0 6px}.assets p{font-size:13px;margin:0 0 8px}.assets a{font-size:12px;margin-right:10px}footer{color:#939ead;font-size:12px;padding:0 0 30px}
+@media(max-width:640px){header{height:58px}main,header{padding-inline:5vw}.assets{grid-template-columns:1fr;gap:22px}.assets article{display:grid;grid-template-columns:88px 1fr;column-gap:15px}.assets img{grid-row:span 3;height:96px}.assets h2{margin-top:0}button{padding:7px 9px}h1{margin-top:24px}}
+</style>
+<header><strong lang="en">Starlit Pines</strong><a href="../?view=orbits">打开圣诞树 ↗</a></header>
+<main>
+<h1>松枝与流金</h1>
+<p>三张 GitHub 素材的局部配色试样。切换图层，可以单看针叶、垂丝和星芒。</p>
+<section class="sample" aria-label="动态素材对照">
+<canvas width="1000" height="400" aria-label="蓝紫松枝与金色流光的组合试样"></canvas>
+<nav aria-label="试样图层">
+<button aria-pressed="true" data-layer="all">组合试样</button><button aria-pressed="false" data-layer="pine">蓝紫松枝</button><button aria-pressed="false" data-layer="silk">金色垂丝</button><button aria-pressed="false" data-layer="star">星芒</button>
+</nav></section>
+<div class="assets">
+<article><img src="pine.png" alt="原始绿色松枝透明纹理"><h2>松枝轮廓</h2><p>EZ-Tree · 1024 × 1024。透明底保留了一簇针叶的分叉和空隙。上方试样叠放了深蓝、银蓝和淡紫三层。</p><div><a href="https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/app/public/textures/leaves/pine.png">GitHub 原图</a><a href="ez-tree-textures.md">纹理授权</a><a href="ez-tree-LICENSE.txt">MIT</a></div></article>
+<article><img class="streak" src="light-streak.webp" alt="两端柔和渐隐的纵向白光"><h2>丝带垂光</h2><p>Three Particles · 256 × 256。将纵向光斑染成浅金色，拉成长短不同的细丝，再让亮点沿弧线移动。</p><div><a href="https://github.com/NewKrok/three-particles/blob/f54737cabfec5668ac654c712aff0593162ca4ef/examples/textures/light-streak.webp">GitHub 原图</a><a href="three-particles-LICENSE.txt">MIT</a></div></article>
+<article><img src="flare.webp" alt="细长锐利的多向白色星芒"><h2>枝梢星芒</h2><p>Three Particles · 256 × 256。点在少数光线交会处，尖端拉出细线，给四周的暗针叶留出空间。</p><div><a href="https://github.com/NewKrok/three-particles/blob/f54737cabfec5668ac654c712aff0593162ca4ef/examples/textures/flare.webp">GitHub 原图</a><a href="three-particles-LICENSE.txt">MIT</a></div></article>
+</div><footer><a href="ornament-picks.html">枝头装饰选样 ↗</a> · <a href="meteor-picks.html">银白流星雨动态选样 ↗</a><p>素材作者 · Dan Greenheck / Istvan Krisztian Somoracz</p></footer>
+</main>
+<script src="study.js"></script>
+</html>
