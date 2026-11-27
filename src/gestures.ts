@@ -107,11 +107,11 @@ export function connectHands(actions: Actions) {
       const { FilesetResolver, HandLandmarker } = await import(
         '@mediapipe/tasks-vision'
       )
-      const files = await FilesetResolver.forVisionTasks('/wasm')
+      const files = await FilesetResolver.forVisionTasks(new URL('./wasm', document.baseURI).href)
       if (id !== generation) return
       const detector = await HandLandmarker.createFromOptions(files, {
         baseOptions: {
-          modelAssetPath: '/hand_landmarker.task',
+          modelAssetPath: new URL('./hand_landmarker.task', document.baseURI).href,
           delegate: 'CPU',
         },
         runningMode: 'VIDEO',

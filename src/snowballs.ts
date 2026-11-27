@@ -103,7 +103,7 @@ export function createSnowballs(stage: HTMLElement, renderer: T.WebGLRenderer, s
     }
     brush.putImageData(ink, 0, 0)
   }
-  mask.src = '/workshop/powder.webp'
+  mask.src = './workshop/powder.webp'
   const corners: number[] = []
   let last = -1,
     age = -4,

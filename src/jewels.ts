@@ -42,7 +42,7 @@ const pieces = [
 ]
 export async function openCabinet() {
   document.title = '枝头试灯 · Starlit Pines'
-  document.body.innerHTML = `<div id="cabinet"><div class="cab-head"><span lang="en">Starlit Pines</span><a href="/?view=canopy">回到圣诞树 ↗</a></div>
+  document.body.innerHTML = `<div id="cabinet"><div class="cab-head"><span lang="en">Starlit Pines</span><a href="./?view=canopy">回到圣诞树 ↗</a></div>
   <section class="cab-copy"><h1>枝头试灯</h1><h2></h2><p></p><a id="origin" target="_blank" rel="noopener"></a></section>
   <div class="cab-stage"><canvas aria-label="可拖动旋转的枝头挂饰"></canvas><span id="cab-loading">正在载入松枝与模型…</span></div>
   <div class="cab-foot"><div class="cab-pieces" aria-label="选择试样"></div><div class="cab-actions"><button id="power" aria-pressed="true">熄灯</button><button id="scale-view" aria-pressed="false">看挂在整树上的大小</button></div></div></div>`
@@ -78,7 +78,7 @@ export async function openCabinet() {
   close.add(mount)
   const twig = new T.Group()
   close.add(twig)
-  const pine = await new T.TextureLoader().loadAsync('/materials/pine.png')
+  const pine = await new T.TextureLoader().loadAsync('./materials/pine.png')
   const plane = new T.PlaneGeometry(1, 1)
   for (let i = 0; i < 31; i++) {
     const u = i / 30,

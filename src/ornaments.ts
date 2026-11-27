@@ -150,7 +150,7 @@ function addStride(geo: T.BufferGeometry) {
 // lacquer and glass have independent surface properties under the same light.
 export async function toy(name: string) {
   const { scene } = await new GLTFLoader().loadAsync(
-    '/ornaments/' + name + '.glb',
+    './ornaments/' + name + '.glb',
   )
   const lantern = name === 'lantern-hanging',
     gift = name === 'present-a-cube'
@@ -267,7 +267,7 @@ export async function toy(name: string) {
 export async function snowballModel() {
   const [snowColor, snowNormal] = await Promise.all(
     ['Diffuse', 'nor_gl'].map((key) =>
-      new T.TextureLoader().loadAsync('/ornaments/snow-' + key + '.jpg'),
+      new T.TextureLoader().loadAsync('./ornaments/snow-' + key + '.jpg'),
     ),
   )
   snowColor.colorSpace = T.SRGBColorSpace

@@ -27,7 +27,7 @@ export function createWorkshop(
   root.add(group)
   const snow = createSnowballs(stage, renderer, scene)
   const wood = new T.MeshStandardMaterial({ color: '#41363a', roughness: 0.85 })
-  const pine = new T.TextureLoader().load('/materials/pine.png')
+  const pine = new T.TextureLoader().load('./materials/pine.png')
   const positions: number[] = [], pigments: number[] = [], uv: number[] = [], indices: number[] = []
   const elfNames = ['GiftElf', 'CupElf', 'MusicElf']
   for (let lane = 0; lane < elfNames.length; lane++) {
@@ -74,7 +74,7 @@ export function createWorkshop(
   const runners: { body: T.Group; figure: T.Mesh; parcel: T.Mesh }[] = []
   const fabrics = new Set<T.Texture>()
   let closed = false
-  new GLTFLoader().loadAsync('/ornaments/winter-elves.glb').then(({scene: models}) => {
+  new GLTFLoader().loadAsync('./ornaments/winter-elves.glb').then(({scene: models}) => {
     models.traverse(node => {
       if (!(node instanceof T.Mesh)) return
       const material = node.material as T.MeshStandardMaterial

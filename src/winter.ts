@@ -502,7 +502,7 @@ export function winter(scene: T.Scene, root: T.Group, compact: boolean) {
   ribbons.forEach(ribbon=>ribbon.material.uniforms.opacity.value=.67)
   const loader = new T.TextureLoader()
   const textures = ['pine.png', 'light-streak.webp', 'flare.webp'].map((name) =>
-    loader.load('/materials/' + name),
+    loader.load('./materials/' + name),
   )
   const sprays = texturedSprays(compact, textures[0]),
     drops = ribbonDrops(textures[1], textures[2])
