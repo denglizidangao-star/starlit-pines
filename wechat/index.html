@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101918">
+<title>送你一棵圣诞树 · Starlit Pines</title>
+<meta name="description" content="点亮松枝上的金色灯带，走进一场碎银流星雨。">
+<meta property="og:title" content="送你一棵圣诞树 · Starlit Pines">
+<meta property="og:image" content="tree.jpg">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #101918; color: #fff0d2; font-family: system-ui, sans-serif }
+  main { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; align-items: end; justify-items: center; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  section { position: relative; text-align: center; width: 100%; padding: 38px 16px max(18px,env(safe-area-inset-bottom)); background: linear-gradient(transparent,#0b1215e8 48%); }
+  h1 { margin: 0 0 9px; font: italic 27px/1.2 Georgia,serif; }
+  a { display: inline-block; padding: 10px 24px; border-radius: 24px; background: #e6d2ae; color: #272219; text-decoration: none; font-size: 15px; }
+  p { color: #e8dbc6; font-size: 14px; line-height: 1.55; margin: 10px auto; max-width: 24em; }
+</style>
+<main>
+  <img src="tree.jpg" alt="酒红与松绿灯影中的圣诞树，金星下的灯带绕着松枝盘旋">
+  <section>
+    <h1 lang="en">Merry Christmas</h1>
+    <a href="../?view=wx">走进圣诞树</a>
+    <p id="notice" role="status" hidden>当前浏览器可看这张圣诞贺卡。用系统浏览器打开可体验三维场景。</p>
+  </section>
+</main>
+<script>
+  var canvas = document.createElement('canvas');
+  var gl;
+  try { gl = canvas.getContext('webgl2'); } catch (e) {}
+  if (location.search === '?card' || !gl || !('showPopover' in HTMLElement.prototype)) {
+    document.querySelector('a').hidden = true;
+    document.querySelector('a').style.display = 'none';
+    document.getElementById('notice').hidden = false;
+  } else {
+    var release = gl.getExtension('WEBGL_lose_context');
+    if (release) release.loseContext();
+  }
+</script>
+</html>

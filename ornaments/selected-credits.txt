@@ -1,0 +1,24 @@
+Starlit Pines — Selected ornaments
+
+A2 — Christmas Tree Bauble by QuantumBerry
+https://sketchfab.com/3d-models/christmas-tree-bauble-a21c89d379594eafa27ed9666d3be060
+CC BY 4.0. The live adaptation uses procedural blue enamel, foil star motifs and a gold cap.
+
+B1 — Crystal Pendant (Updated 2022) by Jazz Vincent
+https://sketchfab.com/3d-models/crystal-pendant-updated-2022-2633dc494431492590607c36135ceefa
+CC BY 4.0. The live adaptation uses a newly modeled ruby, double gold band and bail.
+
+C2 — Christmas Elves by kand8998
+https://sketchfab.com/3d-models/christmas-elves-ae181dfdece041b2938a3afb3c552c0c
+CC BY 4.0. Model obtained from the Allen Institute for AI Objaverse distribution:
+https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-072/ae181dfdece041b2938a3afb3c552c0c.glb
+winter-elves.glb retains the three elves and parcel. The stage, cup, steam and music stand
+were removed. Geometry was recentered, textures resized and re-encoded, and two stride
+morph targets added to each character for real-time gift-carrying animation.
+
+S1 — Christmas Star by QuantumBerry
+https://sketchfab.com/3d-models/christmas-star-e53d8ba6935d4eb683b732062cd919f4
+CC BY 4.0. The live topper is a procedural interpretation with a rounded five-point
+outline, embossed petal ridges on both faces and reflective gold material.
+
+License: https://creativecommons.org/licenses/by/4.0/

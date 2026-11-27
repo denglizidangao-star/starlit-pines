@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080e19" />
+    <title>Starlit Pines · Christmas Memory Tree by denglizi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1720'/%3E%3Cpath d='m20 4 3 12 10 5-10 3-3 12-3-12-10-3 10-5Z' fill='%23e9c895'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-PNDIgv9V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CU8NMrnf.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <i data-icon="brand" aria-hidden="true"></i><span lang="en">Christmas Memory Tree</span>
+      </div>
+      <div class="head-actions">
+        <button id="touch-mode" aria-pressed="false">散开成银河</button>
+        <button
+          id="fullscreen"
+          class="icon-button"
+          aria-label="切换全屏"
+          title="全屏"
+        >
+          <i data-icon="expand"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="可交互的三维粒子圣诞树">
+        <div class="bokeh-backdrop" aria-hidden="true"></div>
+        <div id="background-study" hidden role="group" aria-label="背景对比">
+          <button type="button" data-bokeh="off" aria-pressed="false">原背景</button>
+          <button type="button" data-bokeh="on" aria-pressed="true">B1 灯影</button>
+        </div>
+        <div class="intro">
+          <h1 lang="en">Starlit Pines</h1>
+          <p class="signature" aria-label="署名 denglizi"><span lang="en">denglizi</span></p>
+        </div>
+        <canvas
+          id="scene"
+          aria-label="左键拖动旋转圣诞树，双击右键或按 G 切换场景，银河中按住左键移动可引导星流"
+          tabindex="0"
+        ></canvas>
+        <div id="cursor" hidden></div>
+        <div class="stage-meta">
+          <span class="live-dot"></span><span id="scene-mode">树形态</span
+          ><b> / </b><span id="scene-hint">双击右键散开</span>
+        </div>
+        <div class="zoom">
+          <button id="macro" aria-label="切换松针特写与全树" title="切换六倍松针特写与全树">特写</button>
+          <button id="zoom-out" aria-label="缩小">
+            <i data-icon="minus"></i></button
+          ><output id="zoom-value">100%</output
+          ><button id="zoom-in" aria-label="放大">
+            <i data-icon="plus"></i>
+          </button>
+        </div>
+        <div id="camera-panel" hidden>
+          <video playsinline muted></video
+          ><span id="cam-status" role="status"></span>
+        </div>
+      </section>
+      <aside id="palette" popover aria-label="松针调色">
+        <div class="needle-heading">
+          <h2>松针调色</h2><button id="needle-reset">恢复默认</button>
+          <button class="icon-button" popovertarget="palette" popovertargetaction="hide" aria-label="收起松针调色"><i data-icon="close"></i></button>
+        </div>
+        <div class="needle-ends" role="group" aria-label="选择要调整的位置">
+          <button id="needle-base" aria-pressed="true"><i></i>树底</button>
+          <span class="needle-strip" aria-hidden="true"></span>
+          <button id="needle-tip" aria-pressed="false"><i></i>树梢</button>
+        </div>
+        <label class="needle-slider">色相<input id="needle-h" type="range" min="0" max="360"><output for="needle-h"></output></label>
+        <label class="needle-slider">饱和度<input id="needle-s" type="range" min="0" max="100"><output for="needle-s"></output></label>
+        <label class="needle-slider">明度<input id="needle-l" type="range" min="0" max="100"><output for="needle-l"></output></label>
+        <label class="needle-code">色值<input id="needle-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="十六进制色值"></label>
+      </aside>
+      <aside id="controls" popover aria-label="场景控制">
+        <div class="panel-top">
+          <i data-icon="sliders"></i>
+          <h2>场景控制</h2>
+          <button
+            class="icon-button"
+            popovertarget="controls"
+            popovertargetaction="hide"
+            aria-label="收起场景控制"
+          >
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <div class="gesture-group">
+          <button id="gestures" aria-pressed="false">
+            <i data-icon="hand"></i><span>开启手势</span></button
+          ><small><i data-icon="lock"></i> 摄像头画面仅在本地处理</small>
+        </div>
+        <div class="ornament-actions">
+          <button id="throw-snow">投一颗雪球</button>
+          <a href="./?view=jewels">枝头试灯 ↗</a>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <div class="bottom-dock">
+        <button id="open-palette" popovertarget="palette"><span class="needle-strip" aria-hidden="true"></span>松针调色</button>
+        <span class="divider"></span>
+        <button popovertarget="controls">
+          <i data-icon="sliders"></i>场景控制
+        </button>
+        <span class="divider"></span>
+        <button id="help" class="ghost">
+          <i data-icon="help"></i><span>操作指南</span>
+        </button>
+      </div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="guide">
+      <div class="dialog-head">
+        <h2>操作指南</h2>
+        <button id="guide-close" class="icon-button" aria-label="关闭指南">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <p>背景灯影取自 <a href="https://unsplash.com/photos/EFp9UmGeJ6w" target="_blank" rel="noopener">Annie Spratt 的圣诞灯光摄影 ↗</a>。</p>
+      <h3>探索场景</h3>
+      <p>在画面上双击鼠标右键，圣诞树会散成银河。按住左键移动，星流会随光标转向，松手后缓缓回正。再次双击右键可聚回树形。</p>
+      <p>触屏可点右上角切换场景。键盘可在画布获得焦点时按 G 切换。</p>
+      <p>在树形态下拖动可旋转，滚轮或双指开合可缩放。底部「松针调色」可以分别调整树底和树梢，整棵树随之渐变。</p>
+      <h3>摄像头手势</h3>
+      <dl>
+        <dt>张开手掌</dt>
+        <dd>散开成银河</dd>
+        <dt>握紧拳头</dt>
+        <dd>聚拢成树</dd>
+        <dt>半握并左右移动</dt>
+        <dd>旋转视角</dd>
+      </dl>
+      <p><a href="./workshop/sources.html#galaxy">查看银河素材来源 ↗</a></p>
+    </dialog>
+  </body>
+</html>
